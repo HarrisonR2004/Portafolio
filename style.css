@@ -1,0 +1,137 @@
+:root {
+    --primary: #050b18;
+    --accent: #00d2ff;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+html { scroll-behavior: smooth; }
+body { 
+    background-color: var(--primary); 
+    color: white; 
+    font-family: 'Inter', sans-serif; 
+    margin: 0;
+}
+
+/* Fondo Estilo Aurora */
+.glass-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 15% 15%, #004e92 0%, transparent 35%),
+                radial-gradient(circle at 85% 85%, #00d2ff15 0%, transparent 35%);
+    z-index: -1;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+/* NAVBAR TRANSPARENTE CON H FUTURISTA Y MUNDITO */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto; /* Centra el contenido del menú */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+
+
+@keyframes rotateGlobe {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 8px var(--accent);
+}
+
+/* Hero Centrado */
+#hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.profile-img-container { 
+    width: 200px; height: 200px; border-radius: 50%; 
+    border: 4px solid var(--accent); overflow: hidden; 
+    margin: 0 auto 25px;
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+}
+.profile-img { width: 100%; height: 100%; object-fit: cover; }
+.typing-container { font-size: 1.8rem; color: var(--accent); font-weight: bold; margin-top: 10px; }
+
+/* Glass Cards */
+.glass-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px;
+    backdrop-filter: blur(15px);
+    transition: 0.4s ease;
+}
+.glass-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+.centered-text { text-align: center; line-height: 1.8; font-size: 1.1rem; }
+
+/* Línea de Tiempo */
+.timeline { position: relative; max-width: 900px; margin: 0 auto; border-left: 2px solid var(--accent); padding-left: 30px; }
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-dot { position: absolute; left: -39px; top: 20px; width: 16px; height: 16px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
+.date { color: var(--accent); font-weight: bold; font-size: 0.9rem; margin-bottom: 10px; display: block; }
+.timeline-content h3 { margin: 5px 0; }
+.timeline-content ul { padding-left: 20px; margin-top: 10px; }
+
+/* Tech Grid 4x4 */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.tech-card { text-align: center; padding: 25px 15px; }
+.tech-card i { font-size: 3rem; margin-bottom: 15px; }
+.tech-card h3 { font-size: 1rem; margin-bottom: 5px; color: var(--accent); }
+.tech-card p { font-size: 0.8rem; opacity: 0.7; }
+
+/* Campos de Desempeño */
+.performance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.perf-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 1rem; }
+.perf-item i { color: var(--accent); font-size: 1.2rem; }
+
+/* Contacto Layout */
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.social-links { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
+.social-links a { font-size: 2.8rem; color: white; transition: 0.3s; }
+.social-links a:hover { color: var(--accent); transform: scale(1.1); }
+
+/* Títulos */
+.section-title { text-align: center; margin: 100px 0 50px; font-size: 2rem; letter-spacing: 4px; color: var(--accent); }
+
+@media (max-width: 900px) {
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    .performance-grid, .contact-layout { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    nav { padding: 15px 5%; }
+}
